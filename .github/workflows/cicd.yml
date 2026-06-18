@@ -1,0 +1,42 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: git clone
+        uses: actions/checkout@v4
+
+      - name: install the node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24' 
+
+      - name: Install packages
+        run: npm install
+
+      - name: Run the Tests
+        run: npm run
+
+  deploy:
+    needs: test
+    runs-on: self-hosted
+
+    steps:
+      - name: Deploy Application
+        run: |
+          cd /home/ubuntu/actions-runner
+          git pull origin main
+          npm install
+          pm2 restart all
+          pm2 status
