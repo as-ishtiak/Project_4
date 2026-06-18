@@ -37,8 +37,8 @@ jobs:
     steps:
       - name: Deploy Application
         run: |
-          cd /home/ubuntu/actions-runner
-          git pull origin main
-          npm install
-          pm2 restart all
-          pm2 status
+           cd /home/ubuntu/Project_4
+           git pull origin main
+           npm install
+           pm2 restart project4
+           pm2 status
