@@ -31,9 +31,7 @@ jobs:
   deploy:
     needs: test
     runs-on: 
-      - self-hosted
       - linux
-      - nodejs
 
 
     steps:
