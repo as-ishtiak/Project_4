@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: git clone
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: install the node
@@ -30,7 +30,11 @@ jobs:
 
   deploy:
     needs: test
-    runs-on: self-hosted
+    runs-on: 
+      - self-hosted
+      - linux
+      - nodejs
+
 
     steps:
       - name: Deploy Application
